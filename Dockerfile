@@ -19,6 +19,7 @@ RUN pip install --upgrade pip && \
 # Copy project files
 COPY . .
 
+RUN mkdir static
 # Expose port FastAPI will run on
 EXPOSE 8000
 
