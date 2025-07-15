@@ -6,7 +6,8 @@ WORKDIR /app
 
 # Install required system packages (if needed)
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential && \
+    build-essential \
+    ffmpeg && \
     rm -rf /var/lib/apt/lists/*
 
 # Copy requirements and install
