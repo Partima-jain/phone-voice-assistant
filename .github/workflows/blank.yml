@@ -34,6 +34,9 @@ jobs:
         echo "TWILIO_PHONE=${{ secrets.TWILIO_PHONE }}" >> .env
         echo "BASE_URL=${{ secrets.BASE_URL }}" >> .env
         echo "BOT_URL=${{ secrets.BOT_URL }}" >> .env
+        echo "VAPI_API_KEY=${{ secrets.VAPI_API_KEY }}" >> .env
+        echo "VAPI_ASSISTANT_ID=${{ secrets.VAPI_ASSISTANT_ID }}" >> .env
+        echo "VAPI_PHONE_NUMBER_ID=${{ secrets.VAPI_PHONE_NUMBER_ID }}" >> .env
 
     - name: Login to Amazon ECR
       run: |
