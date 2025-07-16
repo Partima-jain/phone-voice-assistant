@@ -12,12 +12,15 @@ import tempfile
 from urllib.parse import urljoin
 import logging
 from call_twilio import router as twilio_router
+from call_vapi import router as vapi_router
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 app = FastAPI()
 app.include_router(twilio_router)
+app.include_router(vapi_router)
+
 app.mount("/static", StaticFiles(directory="static"), name="static")
 os.makedirs("static", exist_ok=True)
 
