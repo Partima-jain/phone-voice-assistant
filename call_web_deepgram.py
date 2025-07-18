@@ -671,8 +671,8 @@ async def generate_vapi_style_response(prompt: str, is_interruption: bool = Fals
                     return random.choice(responses)
 
             llm_resp = await session.post(
-                "https://perimattic.automate.perimattic.dev/api/ask",
-                json={"question": prompt, "url": "https://amaxdiamonds-poc.perimattic.dev"},
+                "https://amaxdiamonds.automate.perimattic.dev/api/ask",
+                json={"question": prompt, "url": "https://amaxdiamonds.poc.chatbot.perimattic.dev"},
                 timeout=aiohttp.ClientTimeout(total=12)
             )
             
