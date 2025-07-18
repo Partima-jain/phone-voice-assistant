@@ -12,7 +12,7 @@ import asyncio
 
 load_dotenv()
 SARVAM_KEY = os.getenv("SARVAM_KEY")
-BOT_URL = os.getenv("BOT_ASK_URL", "https://amaxdiamonds-poc.perimattic.dev/ask")
+BOT_URL = os.getenv("BOT_ASK_URL", "https://amaxdiamonds.automate.perimattic.dev/api/ask")
 
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
@@ -97,7 +97,7 @@ async def ask(request):
          
         payload = {
             "question": request.text, 
-            "url": "https://amaxdiamonds-poc.perimattic.dev"
+            "url": "https://amaxdiamonds.poc.chatbot.perimattic.dev"
         }
         
         logger.info(f"Asking bot: {request.text}")
