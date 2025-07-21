@@ -18,7 +18,7 @@ BOT_URL=
 
 This will verify all your configurations and connections.
 3. Start the Server
-uvicorn app:app --host 0.0.0.0 --port 8000
+uvicorn main:app --host 0.0.0.0 --port 8000
 
 Port : http://0.0.0.0:8000
 

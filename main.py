@@ -27,7 +27,7 @@ session = None
 TWILIO_ACCOUNT_SID = os.getenv("TWILIO_ACCOUNT_SID")
 TWILIO_AUTH_TOKEN = os.getenv("TWILIO_AUTH_TOKEN")
 TWILIO_PHONE_NUMBER = os.getenv("TWILIO_PHONE_NUMBER")
-BASE_URL = os.getenv("BASE_URL")
+BASE_URL = os.getenv("BASE_URL","https://demo.phone.perimattic.dev/api")
 
 client = Client(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)
 
@@ -40,23 +40,23 @@ async def configure_twilio():
     
 @app.post("/twilio/webhook")
 async def twilio_webhook(request: Request):
-    host = request.headers.get("host", "localhost")
-    scheme = "wss" if request.url.scheme == "https" else "ws"
-    websocket_url = f"{scheme}://{host}/twilio/stream"
     
+    websocket_url = BASE_URL.replace("https", "wss").replace("http", "ws") + "/twilio/stream"
+
     twiml = f"""<?xml version="1.0" encoding="UTF-8"?>
     <Response>
+        <Say voice="alice">Welcome to your AI assistant. Please speak after the beep.</Say>
         <Connect>
             <Stream url="{websocket_url}" />
         </Connect>
-        <Say voice="alice">Welcome to your AI assistant. Please speak after the beep.</Say>
-    </Response>
-    """
-    return Response(content=twiml, media_type="text/xml")
+    </Response>"""
+
+    return Response(content=twiml.strip(), media_type="text/xml")
+
 
 @app.websocket("/twilio/stream")
 async def stream_handler(websocket: WebSocket):
-    print("WebSocket connection established")
+    logger.info("WebSocket connection established")
     await handle_call(websocket)
 
 class CallRequest(BaseModel):
@@ -72,6 +72,7 @@ def make_call(request: CallRequest):
         )
         return {"status": "success", "call_sid": call.sid}
     except Exception as e:
+        logger.exception("Call initiation failed")
         raise HTTPException(status_code=500, detail=str(e))
 
 
