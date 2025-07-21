@@ -1,14 +1,10 @@
+#main.py
 import os
-from fastapi import FastAPI, Request, UploadFile, WebSocket, HTTPException
+from fastapi import FastAPI, Request, WebSocket, HTTPException
 from fastapi.responses import PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from datetime import datetime
-import aiohttp
-from aiohttp import BasicAuth
 from pydantic import BaseModel
-from sts import speech_to_text, ask
-import asyncio
-import tempfile
 from urllib.parse import urljoin
 import logging
 from call_vapi import router as vapi_router
