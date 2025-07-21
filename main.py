@@ -7,9 +7,11 @@ from datetime import datetime
 from pydantic import BaseModel
 from urllib.parse import urljoin
 import logging
-from call_vapi import router as vapi_router
-from call_web_deepgram import handle_call
+from utils.call_vapi import router as vapi_router
+from utils.call_web_deepgram import handle_call
 from twilio.rest import Client
+from utils.twilio_config import update_twilio_webhook
+
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -29,6 +31,13 @@ BASE_URL = os.getenv("BASE_URL")
 
 client = Client(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN)
 
+@app.on_event("startup")
+async def configure_twilio():
+    try:
+        update_twilio_webhook()
+    except Exception as e:
+        logger.error(f"Failed to configure Twilio webhook: {e}")
+    
 @app.post("/twilio/webhook")
 async def twilio_webhook(request: Request):
     host = request.headers.get("host", "localhost")

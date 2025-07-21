@@ -23,9 +23,5 @@ uvicorn app:app --host 0.0.0.0 --port 8000
 Port : http://0.0.0.0:8000
 
 
-POST /twilio/voice - Initial call handler
-POST /twilio/recording - Processes recorded audio
-POST /twilio/recording_ready - Callback for recording status
-GET /health - Health check endpoint
-GET /test - Test endpoint for debugging
-POST /make_call - for calling any number
+POST https://amaxdiamonds.phone.perimattic.dev/api/make_vapi_call - for call through vapi
+POST https://amaxdiamonds.phone.perimattic.dev/api/make-web-call - for call through web socket deepgram
