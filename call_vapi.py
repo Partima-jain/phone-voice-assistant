@@ -1,5 +1,5 @@
 # call_vapi.py
-from fastapi import APIRouter, Request
+from fastapi import APIRouter
 from pydantic import BaseModel
 from fastapi.responses import JSONResponse
 import os
