@@ -45,7 +45,7 @@ async def twilio_webhook(request: Request):
 
     twiml = f"""<?xml version="1.0" encoding="UTF-8"?>
     <Response>
-        <Say voice="alice">Welcome to your AI assistant. Please speak after the beep.</Say>
+        
         <Connect>
             <Stream url="{websocket_url}" />
         </Connect>
