@@ -149,19 +149,6 @@ CARTESIA_VOICES = {
     "conversational_female": "41534e16-2966-4c6b-9670-111411def906"
 }
 
-FILLER_SOUNDS = [
-    "Hmm, let me think about that for a moment.",
-    "That's a great question, give me just a second.",
-    "Let me see here...",
-    "Hmm...",
-    "Let me check that for you.",
-    "One moment please...",
-    "That's interesting, let me think...",
-    "Give me just a second to look into that.",
-    "Let me process that question...",
-    "Hmm, let me consider that..."
-]
-
 async def play_filler_sound(stream_sid: str, twilio_ws):
     global speech_control, conversation_context
     
@@ -177,7 +164,13 @@ async def play_filler_sound(stream_sid: str, twilio_ws):
             filler_options = [
                 "Let me think about that for a moment.",
                 "That's a great question, give me just a second.",
-                "Let me check that for you."
+                "Let me check that for you.",
+                "Let me check that for you.",
+                "One moment please...",
+                "That's interesting, let me think...",
+                "Give me just a second to look into that.",
+                "Let me process that question...",
+                "Hmm, let me consider that..."
             ]
         else:
             filler_options = [
@@ -268,7 +261,7 @@ def add_vapi_style_naturalness(text):
     }
     
     if len(text) > 150:
-        hesitations = ["Let me think about that... ", "That's a great question. ", "Hmm, ", "Well, let's see... "]
+        hesitations = ["Let me think about that... ", "I got it ","ooo yeah", "Hmm, ", "Well, let's see... "]
         if random.random() < 0.3:
             text = random.choice(hesitations) + text
     
@@ -443,7 +436,7 @@ async def stream_cartesia_with_vapi_style(text: str, stream_sid: str, twilio_ws,
                                     else:
                                         sleep_time = chunk_duration * 0.7
                                     
-                                    sleep_time = max(0.01, min(0.03, sleep_time))
+                                    sleep_time = max(0.005, min(0.02, sleep_time))
                                     
                                     sleep_intervals = max(1, int(sleep_time / 0.003))
                                     for _ in range(sleep_intervals):
@@ -528,7 +521,6 @@ async def generate_vapi_style_response(prompt: str, is_interruption: bool = Fals
                     ]
                     return random.choice(responses)
 
-            # Start thinking to trigger filler sounds
             conversation_context.start_thinking()
 
             llm_resp = await session.post(
@@ -661,11 +653,18 @@ async def handle_call(twilio_ws):
                             
                             if current_transcript and conversation_context.is_speaking:
                                 if not user_speaking_detected:
-                                    if len(current_transcript) > 3:
-                                        print(f"Vapi-style interruption detected: '{current_transcript}'")
-                                        speech_control["should_stop"] = True
-                                        user_speaking_detected = True
-                                        conversation_context.user_spoke()
+                                    print(f"User speaking detected. Interrupting bot...")
+                                    speech_control["should_stop"] = True
+                                    user_speaking_detected = True
+                                    conversation_context.user_spoke()
+
+                            # if current_transcript and conversation_context.is_speaking:
+                            #     if not user_speaking_detected:
+                            #         if len(current_transcript) > 3:
+                            #             print(f"Vapi-style interruption detected: '{current_transcript}'")
+                            #             speech_control["should_stop"] = True
+                            #             user_speaking_detected = True
+                            #             conversation_context.user_spoke()
 
                     if data.get("is_final") and data.get("channel"):
                         alternatives = data["channel"].get("alternatives", [])
