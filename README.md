@@ -23,5 +23,5 @@ uvicorn main:app --host 0.0.0.0 --port 8000
 Port : http://0.0.0.0:8000
 
 
-POST https://amaxdiamonds.phone.perimattic.dev/api/make_vapi_call - for call through vapi
-POST https://amaxdiamonds.phone.perimattic.dev/api/make-web-call - for call through web socket deepgram
+POST base-url/api/make_vapi_call - for call through vapi
+POST base-url/api/make-web-call - for call through web socket deepgram
