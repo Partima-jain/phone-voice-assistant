@@ -1,0 +1,8 @@
+twilio
+fastapi
+uvicorn
+aiohttp
+pydub
+python-dotenv
+python-multipart
+numpy
